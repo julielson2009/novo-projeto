@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esferas passo a passo · Área e volume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--grid:#111113;--card:#08080A;--ink:#F4F4F5;--muted:#A1A1AA;--line:#2C2C31;--soft:#17171B;
+--c-h:#22D3EE;--c-a:#FBBF24;--c-p:#F472B6;--c-v:#A78BFA;--c-g:#4ADE80;
+--f-d:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-b:"Source Sans 3","Segoe UI",system-ui,sans-serif;--f-m:"STIX Two Text","Cambria Math","Times New Roman",serif;--f-h:"Kalam","Segoe Print","Bradley Hand",cursive;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-b);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 64px}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.15;text-wrap:balance}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:800;margin-top:6px}
+h1 em{font-style:normal;color:var(--c-h)}
+.lede{max-width:62ch;color:var(--muted);margin:10px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:7px}.legend i{width:22px;height:4px;border-radius:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;margin-top:18px}
+.bar::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+a.tab,button{font:inherit;cursor:pointer}
+a.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95rem}
+a.tab:hover,.ghost:hover{border-color:var(--ink)}
+.prog{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);font-weight:600}
+.pbar{width:110px;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--c-g);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.ghost{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:6px 12px;border-radius:8px;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.box{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:18px;margin-top:22px;box-shadow:5px 5px 0 var(--c-h)}
+.box h2{font-size:1.35rem}.box>p{margin:6px 0 14px;color:var(--muted)}
+.lab{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+#sph{width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;border:1.5px dashed var(--line);border-radius:10px;background:radial-gradient(circle,#0b0b0e,#000)}
+.hint{font-size:.8rem;color:var(--muted);text-align:center;margin:6px 0 0}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+input,select{font:inherit;font-size:1.05rem;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;width:100%}
+input[type=range]{padding:0;accent-color:var(--c-h);height:34px;grid-column:1/-1}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.res div{border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+.res small{display:block;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.res b{font-family:var(--f-m);font-size:1.3rem;font-variant-numeric:tabular-nums;transition:color .3s}.res b.pl{color:var(--c-h)}
+.mini{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini h3{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ln{font-family:var(--f-h);font-size:1.2rem;margin:3px 0;animation:rise .45s both}
+.m{font-family:var(--f-m);font-size:1.08em}.m i,.ln i,.eq i{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}
+.fr .n{border-bottom:1.5px solid currentColor;padding:0 .3em .06em}.fr .d{padding:.06em .3em 0}
+sub,sup{line-height:0;font-size:.7em}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.eq{font-family:var(--f-m);font-size:1.7rem;background:var(--soft);border-radius:8px;padding:10px 16px;display:inline-block;margin:6px 0}
+.fgrid p{margin:4px 0;color:var(--muted)}.fgrid h3{font-size:1.1rem}
+.list{display:grid;gap:18px;margin-top:22px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:18px;scroll-margin-top:90px;transition:border-color .4s}
+.card[data-done="3"]{border-color:var(--c-g)}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c-h);background:var(--soft);padding:2px 8px;border-radius:5px}
+.card h3{font-size:1.28rem;margin-top:6px}.card .enun{margin:8px 0 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.sb{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;font-weight:700;transition:transform .15s,background .2s}
+.sb:hover:not(:disabled){transform:translateY(-2px)}
+.sb i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:var(--soft)}
+.sb.on{background:var(--ink);color:#000}.sb.on i{background:transparent;border:1.5px solid currentColor}
+.sb:disabled{border-color:var(--line);color:var(--muted);cursor:not-allowed;opacity:.7}
+.reset{margin-left:auto;background:none;border:0;color:var(--muted);text-decoration:underline;padding:6px}
+.rv{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}.rv>.in{overflow:hidden;min-height:0}.rv.open{grid-template-rows:1fr}
+.pn{border-top:1.5px dashed var(--line);margin-top:16px;padding-top:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:16px;align-items:center}
+.lbl{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.dado{display:inline-block;font-family:var(--f-m);font-size:1.25rem;border:1.5px solid var(--c-p);color:var(--c-p);border-radius:8px;padding:4px 12px;margin:2px 6px 2px 0}
+.fig{width:100%;height:auto;max-height:210px}
+.fig .s{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}.fig .d{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.fig .p{stroke:var(--c-p);stroke-width:3.2;fill:none;stroke-linecap:round}.fig .v{stroke:var(--c-v);stroke-width:3.2;fill:none;stroke-linecap:round}
+.fig text{font-family:var(--f-m);font-style:italic;font-size:16px}.fig .tp{fill:var(--c-p)}.fig .tv{fill:var(--c-v)}
+.fig .draw{stroke-dasharray:1;stroke-dashoffset:1}.go .draw{animation:dr 1.1s ease forwards}.go .draw.l{animation-delay:1.1s}
+.fig .fade{opacity:0}.go .fade{animation:fd .8s .5s forwards}.fig .spin{transform-origin:120px 100px}.go .spin{animation:pul 2.4s 1.4s ease-in-out 2}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes fd{to{opacity:1}}@keyframes pul{50%{transform:scale(1.04)}}
+ol.sol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:8px}
+ol.sol li{display:block;opacity:0;transform:translateY(8px);font-family:var(--f-h);font-size:1.3rem;line-height:1.4}
+
+.open ol.sol li{animation:rise .5s forwards;animation-delay:calc(var(--i)*.55s + .25s)}
+.ans{margin-top:12px;background:#0D0D10;border:1.5px solid var(--c-g);border-radius:8px;padding:10px 14px;font-size:1.15rem;opacity:0}
+.ans b.k{font:800 .75rem var(--f-d);letter-spacing:.1em;text-transform:uppercase;color:var(--c-g);display:block}.ans span{font-family:var(--f-h);font-size:1.5rem;font-weight:700}
+.open .ans{animation:rise .6s forwards;animation-delay:calc(var(--n)*.55s + .45s)}
+.doubt{margin-top:12px;font-size:.95rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}.doubt b{color:var(--ink)}
+@keyframes rise{to{opacity:1;transform:none}}@keyframes rise0{from{opacity:0;transform:translateY(6px)}}
+.ln{animation-name:rise0}ol.sol i,.ln i,.ans i{font-style:normal}.fr{margin:0 .12em}.fr .n{padding:0 .06em .03em}.fr .d{padding:.03em .06em 0}.c3{width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;border:1.5px dashed var(--line);border-radius:10px;background:radial-gradient(circle,#0b0b0e,#000);display:block}.c3:active{cursor:grabbing}
+.cmp{display:grid;gap:10px;margin-top:6px}.row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-family:var(--f-m)}
+.trk{height:18px;border-radius:9px;background:var(--soft);overflow:hidden}.trk i{display:block;height:100%;width:0;border-radius:9px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.quiz{display:grid;gap:10px}.qs{font-size:1.15rem}.fb{min-height:1.6em;font-weight:700}.fb.ok{color:var(--c-g)}.fb.no{color:var(--c-a)}
+.qrow{display:flex;gap:8px;flex-wrap:wrap}.qrow input{max-width:200px}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:#000;padding:8px 16px;border-radius:8px;font-weight:700}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;color:var(--muted)}
+.faq{margin-top:40px}.faq h2{font-size:1.5rem;margin-bottom:12px}.foot{margin-top:28px;color:var(--muted);font-size:.9rem}
+@media(max-width:700px){.lab,.cols,.fgrid,.mini{grid-template-columns:minmax(0,1fr)}.reset{margin-left:0}.row{grid-template-columns:96px 1fr 56px;font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Matemática · Atividade de geometria espacial</div>
+  <h1>Esferas passo a passo: <em>área</em> e <em>volume</em></h1>
+  <p class="lede">Gire a esfera, mude o raio e veja as contas se montarem sozinhas. Depois resolva as 4 questões da atividade clicando em <b>Ver dados</b>, <b>Ver fórmula</b> e <b>Ver solução</b>, um passo de cada vez.</p>
+  <ul class="legend" aria-label="Legenda de cores">
+    <li><i style="background:var(--c-p)"></i>raio r</li><li><i style="background:var(--c-v)"></i>diâmetro d</li><li><i style="background:var(--c-h)"></i>equador e meridianos</li><li><i style="background:var(--c-g)"></i>resposta certa</li>
+  </ul>
+</header>
+
+<div class="bar">
+  <nav aria-label="Seções"><a class="tab" href="#lab">Laboratório</a><a class="tab" href="#formulas">Fórmulas</a><a class="tab" href="#fichas">Questões</a><a class="tab" href="#cmp">Dobrar o raio</a><a class="tab" href="#treino">Treino</a></nav>
+  <div class="prog"><span id="pt">0 de 4 questões</span><span class="pbar"><i id="pb"></i></span><button class="ghost" id="oa">Abrir tudo</button><button class="ghost" id="ca">Fechar tudo</button></div>
+</div>
+
+<section class="box" id="lab" aria-labelledby="lt">
+  <h2 id="lt">Laboratório da esfera</h2>
+  <p>Arraste a esfera para girar. Escolha raio ou diâmetro, digite o valor e acompanhe as contas com π = 3,14.</p>
+  <div class="lab">
+    <div><canvas id="sph" aria-label="Esfera 3D interativa"></canvas><p class="hint">Arraste para girar</p></div>
+    <div>
+      <div class="ctl">
+        <label>Você conhece o<select id="lm"><option value="r">Raio (r)</option><option value="d">Diâmetro (d)</option></select></label>
+        <label>Unidade<select id="lu"><option>cm</option><option>m</option></select></label>
+        <label style="grid-column:1/-1">Valor<input id="lv" type="number" min="0.5" max="30" step="0.5" value="5"></label>
+        <input id="lr" type="range" min="1" max="30" step="0.5" value="5" aria-label="Ajuste do valor">
+      </div>
+      <div class="res" id="res" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="mini"><div><h3>Área da superfície</h3><div id="sa"></div></div><div><h3>Volume</h3><div id="sv"></div></div></div>
+</section>
+
+<section class="box" id="formulas" style="box-shadow:5px 5px 0 var(--c-p)" aria-labelledby="ft">
+  <h2 id="ft">Fórmulas</h2>
+  <div class="fgrid" style="margin-top:10px">
+    <div><h3>Área da esfera</h3><div class="eq" id="f1"></div><p>Mede a casca por fora. Unidade: cm² ou m².</p></div>
+    <div><h3>Volume da esfera</h3><div class="eq" id="f2"></div><p>Mede o espaço lá dentro. Unidade: cm³ ou m³.</p></div>
+  </div>
+  <p style="margin:12px 0 0;color:var(--muted)">Use <b style="color:var(--ink)">π = 3,14</b>. Quando aparecer o diâmetro, divida por 2 para achar o raio.</p>
+</section>
+
+<main class="list" id="fichas"></main>
+
+<section class="box" id="cmp" style="box-shadow:5px 5px 0 var(--c-a)" aria-labelledby="ct">
+  <h2 id="ct">E se o raio for multiplicado?</h2>
+  <p>Arraste e veja: o raio cresce <i>k</i> vezes, a área cresce <i>k</i>² vezes e o volume cresce <i>k</i>³ vezes.</p>
+  <label>Multiplicador k = <span id="kv" style="color:var(--ink)">2</span><input id="k" type="range" min="1" max="4" step="1" value="2"></label>
+  <div class="cmp" id="cm"></div>
+</section>
+
+<section class="box" id="treino" style="box-shadow:5px 5px 0 var(--c-g)" aria-labelledby="qt">
+  <h2 id="qt">Treino extra</h2>
+  <p>Questões novas, sorteadas na hora. Use π = 3,14 e arredonde em 2 casas.</p>
+  <div class="quiz">
+    <div class="qs" id="qs"></div>
+    <div class="qrow"><input id="qa" inputmode="decimal" placeholder="Sua resposta" aria-label="Sua resposta"><button class="btn" id="qc">Conferir</button><button class="ghost" id="qn">Nova questão</button></div>
+    <div class="fb" id="fb" aria-live="polite"></div><div id="qsol"></div>
+    <div class="prog" id="sc">Acertos: 0 de 0</div>
+  </div>
+</section>
+
+<section class="faq" id="faq"><h2>Dúvidas que mais aparecem</h2></section>
+<p class="foot">© Julielson Brito Machado · Wallensk.corp</p>
+</div>
+
+<script>
+function M(s){s=s.replace(/[A-Za-zℓπ]+/g,m=>m.length===1?'<i>'+m+'</i>':m);
+ s=s.replace(/\[([^\[\]|]*)\|([^\[\]|]*)\]/g,'<span class="fr"><span class="n">$1</span><span class="d">$2</span></span>');
+ return s.replace(/\^(\d+)/g,'<sup>$1</sup>');}
+function P(s){return s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\$([^$]+)\$/g,(_,m)=>'<span class="m">'+M(m)+'</span>');}
+const fmt=x=>(Math.round(x*100)/100).toLocaleString('pt-BR',{maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+$('f1').innerHTML=M('A = 4·π·r^2');$('f2').innerHTML=M('V = [4|3]·π·r^3');
+
+/* resolve: devolve linhas de solução e valor */
+function solve(k,mode,v,u){
+  const r=mode==='d'?v/2:v,L=[],r2=r*r,r3=r2*r;
+  if(mode==='d')L.push(M('r = '+fmt(v)+' ÷ 2 = '+fmt(r))+' '+u);
+  let val;
+  if(k==='A'){val=Math.round(12.56*r2*100)/100;
+    L.push(M('A = 4·3,14·'+fmt(r)+'^2'),M('A = 4·3,14·'+fmt(r2)),M('A = 12,56·'+fmt(r2)),M('A = '+fmt(val))+' '+u+'<sup>2</sup>');
+  }else{val=Math.round(4*3.14*r3/3*100)/100;const t=r3/3,whole=Math.abs(t-Math.round(t))<1e-9;
+    L.push(M('V = [4|3]·3,14·'+fmt(r)+'^3'),M('V = [4|3]·3,14·'+fmt(r3)));
+    L.push(whole?M('V = 4·3,14·'+fmt(t)):M('V = 12,56·'+fmt(r3)+' ÷ 3'));
+    if(whole)L.push(M('V = 12,56·'+fmt(t)));
+    L.push(M('V = '+fmt(val))+' '+u+'<sup>3</sup>');}
+  return{L,val,r};
+}
+
+/* ---------- esfera 3D ---------- */
+const cv=$('sph'),cx=cv.getContext('2d');let rot=.6,tilt=-.4,drag=null,rad=5,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){const d=devicePixelRatio||1,w=cv.clientWidth;cv.width=cv.height=Math.round(w*d)}
+function pj(x,y,z){const a=x*Math.cos(rot)+z*Math.sin(rot),b=z*Math.cos(rot)-x*Math.sin(rot);return[a,y*Math.cos(tilt)-b*Math.sin(tilt),y*Math.sin(tilt)+b*Math.cos(tilt)]}
+function draw(){
+  const W=cv.width,c=W/2,R=W*(.2+.2*Math.min(rad,30)/30),k=W/400;cx.clearRect(0,0,W,W);
+  const g=cx.createRadialGradient(c-R*.35,c-R*.35,R*.1,c,c,R);g.addColorStop(0,'rgba(34,211,238,.28)');g.addColorStop(1,'rgba(34,211,238,.03)');
+  cx.globalAlpha=1;cx.fillStyle=g;cx.beginPath();cx.arc(c,c,R,0,7);cx.fill();
+  const seg=(pts,col,w)=>{for(let i=0;i<pts.length-1;i++){const p=pj(...pts[i]),q=pj(...pts[i+1]);cx.strokeStyle=col;cx.globalAlpha=(p[2]+q[2])>0?.95:.16;cx.lineWidth=w*k;cx.beginPath();cx.moveTo(c+p[0]*R,c-p[1]*R);cx.lineTo(c+q[0]*R,c-q[1]*R);cx.stroke()}};
+  for(let la=-60;la<=60;la+=30){const y=Math.sin(la*Math.PI/180),q=Math.cos(la*Math.PI/180),a=[];for(let t=0;t<=48;t++){const h=t/48*6.2832;a.push([q*Math.cos(h),y,q*Math.sin(h)])}seg(a,la?'#2a8fa3':'#22D3EE',la?1.4:2.6)}
+  for(let lo=0;lo<180;lo+=30){const h=lo*Math.PI/180,a=[];for(let t=0;t<=48;t++){const p=t/48*6.2832;a.push([Math.cos(p)*Math.cos(h),Math.sin(p),Math.cos(p)*Math.sin(h)])}seg(a,'#2a8fa3',1.2)}
+  const e=pj(1,0,0),o=[c,c],ex=c+e[0]*R,ey=c-e[1]*R;
+  cx.globalAlpha=1;cx.strokeStyle='#F472B6';cx.lineWidth=3.4*k;cx.beginPath();cx.moveTo(...o);cx.lineTo(ex,ey);cx.stroke();
+  cx.fillStyle='#F472B6';cx.beginPath();cx.arc(c,c,4*k,0,7);cx.fill();cx.beginPath();cx.arc(ex,ey,3.5*k,0,7);cx.fill();
+  cx.font='italic '+(20*k)+'px STIX Two Text,serif';cx.fillText('r',(c+ex)/2-6*k,(c+ey)/2-10*k);
+}
+function loop(){if(auto&&!drag)rot+=.006;draw();requestAnimationFrame(loop)}
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!drag)return;rot+=(e.clientX-drag[0])*.011;tilt=Math.max(-1.3,Math.min(1.3,tilt+(e.clientY-drag[1])*.011));drag=[e.clientX,e.clientY]});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{drag=null;cv.style.cursor='grab'}));
+addEventListener('resize',size);size();loop();
+
+/* ---------- laboratório ---------- */
+function lab(){
+  const m=$('lm').value,u=$('lu').value,v=+$('lv').value;
+  if(!(v>0)){$('res').innerHTML='<div><small>Resultado</small><b>Digite um valor maior que zero</b></div>';return}
+  const a=solve('A',m,v,u),b=solve('V',m,v,u);rad=a.r*(u==='m'?5:1);
+  $('res').innerHTML=[['Raio r',fmt(a.r)+' '+u],['Diâmetro d',fmt(a.r*2)+' '+u],['Área A',fmt(a.val)+' '+u+'²'],['Volume V',fmt(b.val)+' '+u+'³']].map(i=>'<div><small>'+i[0]+'</small><b class="pl">'+i[1]+'</b></div>').join('');
+  setTimeout(()=>document.querySelectorAll('#res b').forEach(x=>x.classList.remove('pl')),350);
+  $('sa').innerHTML=a.L.map((l,i)=>'<div class="ln" style="animation-delay:'+i*.08+'s">'+l+'</div>').join('');
+  $('sv').innerHTML=b.L.map((l,i)=>'<div class="ln" style="animation-delay:'+i*.08+'s">'+l+'</div>').join('');
+}
+$('lr').oninput=e=>{$('lv').value=e.target.value;lab()};
+$('lv').oninput=e=>{$('lr').value=e.target.value;lab()};
+$('lm').onchange=$('lu').onchange=lab;lab();
+
+/* ---------- fichas ---------- */
+const Q=[
+ {k:'A',m:'r',v:5,u:'cm',t:'Área com o raio dado',e:'Uma esfera possui raio de 5 cm. Calcule a área de sua superfície esférica.',d:'**Por que a resposta é em cm²?** Área mede superfície, então a unidade fica ao quadrado: cm × cm = cm².'},
+ {k:'A',m:'d',v:22,u:'cm',t:'Área da bola de futebol (diâmetro)',e:'Uma bola de futebol tem diâmetro de 22 cm. Qual é a área de sua superfície?',d:'**Posso usar 22 direto na fórmula?** Não. A fórmula pede o raio, e o raio é metade do diâmetro: 22 ÷ 2 = 11 cm.'},
+ {k:'V',m:'r',v:6,u:'cm',t:'Volume da esfera de vidro',e:'Uma esfera maciça de vidro possui raio de 6 cm. Qual é o seu volume?',d:'**Por que dividir 216 por 3 antes?** Porque o [4|3] tem um 3 embaixo. Fazer 216 ÷ 3 = 72 deixa a conta mais curta e sem dízima.'},
+ {k:'V',m:'d',v:6,u:'m',t:'Volume do reservatório esférico',e:'Um reservatório esférico possui diâmetro interno de 6 metros. Qual é o seu volume?',d:'**Por que a resposta é em m³?** Volume mede o espaço dentro, então a unidade fica ao cubo: m × m × m = m³.'}];
+function fig(n,m,v,u){
+  const dm=m==='d';return '<svg class="fig" viewBox="0 0 240 200" role="img" aria-label="Esfera com '+(dm?'diâmetro ':'raio ')+v+' '+u+'"><defs><radialGradient id="g'+n+'" cx=".35" cy=".3"><stop offset="0" stop-color="#22D3EE" stop-opacity=".4"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".03"/></radialGradient></defs><g class="spin">'+
+  '<circle class="s draw" pathLength="1" cx="120" cy="100" r="80" fill="url(#g'+n+')"/><path class="s draw" pathLength="1" d="M40 100 A80 22 0 0 0 200 100"/><path class="d fade" d="M40 100 A80 22 0 0 1 200 100"/></g>'+
+  (dm?'<path class="v draw" pathLength="1" d="M40 100 L200 100"/><path class="p draw l" pathLength="1" d="M120 100 L200 100" style="transform:translateY(-6px)"/><text class="tv" x="68" y="124">d = '+v+' '+u+'</text><text class="tp fade" x="146" y="82">r = '+v/2+'</text>':
+   '<path class="p draw" pathLength="1" d="M120 100 L200 100"/><text class="tp" x="140" y="90">r = '+v+' '+u+'</text>')+
+  '<circle cx="120" cy="100" r="3.5" fill="#F472B6"/></svg>';}
+/* esferas 3D das questões */
+const S3=[],io=new IntersectionObserver(es=>es.forEach(e=>e.target._s.vis=e.isIntersecting)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mk3(cv,m,v,u){const s={cv,cx:cv.getContext('2d'),m,v,u,rot:.5,tilt:-.35,t0:0,vis:false,drag:null};cv._s=s;
+ cv.addEventListener('pointerdown',e=>{s.drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!s.drag)return;s.rot+=(e.clientX-s.drag[0])*.011;s.tilt=Math.max(-1.3,Math.min(1.3,s.tilt+(e.clientY-s.drag[1])*.011));s.drag=[e.clientX,e.clientY]});
+ ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>s.drag=null));io.observe(cv);S3.push(s)}
+function draw3(s){const cv=s.cv,w=cv.clientWidth;if(!w)return;const dp=devicePixelRatio||1;if(cv.width!==Math.round(w*dp))cv.width=cv.height=Math.round(w*dp);
+ if(!s.drag&&!calm)s.rot+=.004;
+ const cx=s.cx,W=cv.width,c=W/2,R=W*.32,k=W/300,p=Math.min(1,(performance.now()-s.t0)/1300),e=1-Math.pow(1-p,3),dm=s.m==='d';
+ const pr=(x,y,z)=>{const a=x*Math.cos(s.rot)+z*Math.sin(s.rot),b=z*Math.cos(s.rot)-x*Math.sin(s.rot);return[a,y*Math.cos(s.tilt)-b*Math.sin(s.tilt),y*Math.sin(s.tilt)+b*Math.cos(s.tilt)]};
+ cx.clearRect(0,0,W,W);const g=cx.createRadialGradient(c-R*.35,c-R*.35,R*.1,c,c,R);g.addColorStop(0,'rgba(34,211,238,.28)');g.addColorStop(1,'rgba(34,211,238,.03)');
+ cx.globalAlpha=1;cx.fillStyle=g;cx.beginPath();cx.arc(c,c,R,0,7);cx.fill();
+ const seg=(a,col,wd)=>{for(let i=0;i<a.length-1;i++){const P1=pr(...a[i]),Q1=pr(...a[i+1]);cx.strokeStyle=col;cx.globalAlpha=(P1[2]+Q1[2])>0?.95:.16;cx.lineWidth=wd*k;cx.beginPath();cx.moveTo(c+P1[0]*R,c-P1[1]*R);cx.lineTo(c+Q1[0]*R,c-Q1[1]*R);cx.stroke()}};
+ for(let la=-60;la<=60;la+=30){const y=Math.sin(la*Math.PI/180),q=Math.cos(la*Math.PI/180),a=[];for(let t=0;t<=48;t++){const h=t/48*6.2832;a.push([q*Math.cos(h),y,q*Math.sin(h)])}seg(a,la?'#2a8fa3':'#22D3EE',la?1.4:2.4)}
+ for(let lo=0;lo<180;lo+=30){const h=lo*Math.PI/180,a=[];for(let t=0;t<=48;t++){const q=t/48*6.2832;a.push([Math.cos(q)*Math.cos(h),Math.sin(q),Math.cos(q)*Math.sin(h)])}seg(a,'#2a8fa3',1.2)}
+ const A=pr(1,0,0),rx=c+A[0]*R,ry=c-A[1]*R,lx=c-A[0]*R,ly=c+A[1]*R;cx.globalAlpha=1;cx.lineCap='round';
+ const ln=(x,y,col,wd)=>{cx.strokeStyle=col;cx.lineWidth=wd*k;cx.beginPath();cx.moveTo(c,c);cx.lineTo(c+(x-c)*e,c+(y-c)*e);cx.stroke()};
+ if(dm){ln(lx,ly,'#A78BFA',3.4);ln(rx,ry,'#A78BFA',3.4);const e2=Math.max(0,(e-.55)/.45);cx.strokeStyle='#F472B6';cx.lineWidth=4*k;cx.beginPath();cx.moveTo(c,c);cx.lineTo(c+(rx-c)*e2,c+(ry-c)*e2);cx.stroke()}else ln(rx,ry,'#F472B6',4);
+ cx.fillStyle='#F472B6';cx.beginPath();cx.arc(c,c,4*k,0,7);cx.fill();
+ cx.font='700 '+(17*k)+'px Kalam,cursive';cx.textAlign='center';cx.globalAlpha=Math.min(1,e*1.4);
+ if(dm){cx.fillStyle='#A78BFA';cx.fillText('d = '+s.v+' '+s.u,(c+lx)/2,(c+ly)/2-12*k);cx.globalAlpha=Math.max(0,(e-.6)/.4);cx.fillStyle='#F472B6';cx.fillText('r = '+s.v/2+' '+s.u,(c+rx)/2,(c+ry)/2-12*k)}
+ else{cx.fillStyle='#F472B6';cx.fillText('r = '+s.v+' '+s.u,(c+rx)/2,(c+ry)/2-12*k)}
+ cx.globalAlpha=1}
+(function L3(){S3.forEach(s=>s.vis&&draw3(s));requestAnimationFrame(L3)})();
+const list=$('fichas');
+Q.forEach((q,n)=>{const s=solve(q.k,q.m,q.v,q.u),A=q.k==='A',a=document.createElement('article');a.className='card';a.id='q'+n;a.dataset.done=0;
+ const dados=(q.m==='d'?'d':'r')+' = '+q.v+' '+q.u;
+ a.innerHTML='<span class="tag">Questão 0'+(n+1)+' · '+(A?'Área':'Volume')+'</span><h3>'+q.t+'</h3><p class="enun">'+q.e+'</p>'+
+ '<div class="steps"><button class="sb" data-s="1"><i>1</i>Ver dados</button><button class="sb" data-s="2" disabled><i>2</i>Ver fórmula</button><button class="sb" data-s="3" disabled><i>3</i>Ver solução</button><button class="reset" hidden>Recomeçar</button></div>'+
+ '<div class="rv" data-p="1"><div class="in"><div class="pn"><div class="cols"><div><p class="lbl">Dados</p><span class="dado">'+dados+'</span>'+(q.m==='d'?'<p style="color:var(--muted);margin:8px 0 0">Veja que o enunciado deu o <b style="color:var(--c-v)">diâmetro</b>. Vamos precisar do <b style="color:var(--c-p)">raio</b>.</p>':'<p style="color:var(--muted);margin:8px 0 0">O raio já foi dado, é só aplicar a fórmula.</p>')+'</div>'+'<div><canvas class="c3" aria-label="Esfera 3D da questão '+(n+1)+', arraste para girar"></canvas><p class="hint">Arraste para girar a esfera</p></div></div></div></div></div>'+
+ '<div class="rv" data-p="2"><div class="in"><div class="pn"><p class="lbl">Fórmula</p><div class="eq">'+M(A?'A = 4·π·r^2':'V = [4|3]·π·r^3')+'</div></div></div></div>'+
+ '<div class="rv" data-p="3"><div class="in"><div class="pn"><p class="lbl">Solução</p><ol class="sol">'+s.L.map((l,i)=>'<li style="--i:'+i+'">'+l+'</li>').join('')+'</ol><div class="ans" style="--n:'+s.L.length+'"><b class="k">Resposta</b><span data-v="'+s.val+'">'+fmt(s.val)+'</span> <span>'+q.u+(A?'²':'³')+'</span></div><div class="doubt">'+P(q.d)+'</div></div></div></div>';
+ list.appendChild(a);mk3(a.querySelector('.c3'),q.m,q.v,q.u)});
+function setStep(a,n,on){a.querySelector('.sb[data-s="'+n+'"]').classList.toggle('on',on);a.querySelector('.rv[data-p="'+n+'"]').classList.toggle('open',on);
+ if(n===1){a.querySelector('.cols').classList.toggle('go',on);if(on)a.querySelector('.c3')._s.t0=performance.now()}
+ if(n===3&&on)count(a.querySelector('.ans span[data-v]'),+a.querySelector('.ans span[data-v]').dataset.v,(a.querySelectorAll('ol.sol li').length*550+450))}
+function count(el,to,delay){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;el.textContent='0';setTimeout(()=>{const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=fmt(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)},delay)}
+function refresh(a){const s=[1,2,3].map(n=>a.querySelector('.rv[data-p="'+n+'"]').classList.contains('open'));
+ a.querySelector('.sb[data-s="2"]').disabled=!s[0];a.querySelector('.sb[data-s="3"]').disabled=!s[1];a.dataset.done=s.filter(Boolean).length;a.querySelector('.reset').hidden=!s[0];
+ const d=document.querySelectorAll('.card[data-done="3"]').length;$('pt').textContent=d+' de 4 questões';$('pb').style.width=d*25+'%'}
+list.addEventListener('click',e=>{const a=e.target.closest('.card');if(!a)return;const b=e.target.closest('.sb');
+ if(b&&!b.disabled){setStep(a,+b.dataset.s,true);refresh(a)}else if(e.target.closest('.reset')){[1,2,3].forEach(n=>setStep(a,n,false));refresh(a)}});
+function all(on){document.querySelectorAll('.card').forEach(a=>{[1,2,3].forEach(n=>setStep(a,n,on));refresh(a)})}
+$('oa').onclick=()=>all(true);$('ca').onclick=()=>all(false);
+
+/* ---------- comparação ---------- */
+function cmp(){const k=+$('k').value;$('kv').textContent=k;
+ const rows=[['Raio','×'+k,k,'var(--c-p)'],['Área','×'+k*k,k*k,'var(--c-h)'],['Volume','×'+k**3,k**3,'var(--c-a)']];
+ $('cm').innerHTML=rows.map(r=>'<div class="row"><span>'+r[0]+'</span><span class="trk"><i style="background:'+r[3]+'" data-w="'+r[2]/64*100+'"></i></span><b>'+r[1]+'</b></div>').join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$('cm').querySelectorAll('i').forEach(i=>i.style.width=Math.max(+i.dataset.w,2)+'%')))}
+$('k').oninput=cmp;cmp();
+
+/* ---------- treino ---------- */
+let cur,hit=0,tot=0;
+function novo(){const k=Math.random()<.5?'A':'V',m=Math.random()<.5?'r':'d',u=Math.random()<.5?'cm':'m',r=1+Math.floor(Math.random()*12),v=m==='d'?r*2:r;cur={k,m,v,u,s:solve(k,m,v,u)};
+ $('qs').innerHTML='Uma esfera tem '+(m==='d'?'diâmetro':'raio')+' de <b>'+v+' '+u+'</b>. Calcule '+(k==='A'?'a <b>área da superfície</b>':'o <b>volume</b>')+'.';
+ $('qa').value='';$('fb').textContent='';$('fb').className='fb';$('qsol').innerHTML='';$('qa').focus({preventScroll:true})}
+function conf(){const t=$('qa').value.trim();if(!t)return;let x=t.includes(',')?t.replace(/\./g,'').replace(',','.'):t;x=parseFloat(x);if(isNaN(x)){$('fb').textContent='Digite um número.';return}
+ tot++;const ok=Math.abs(x-cur.s.val)<.015;if(ok)hit++;$('fb').className='fb '+(ok?'ok':'no');
+ $('fb').textContent=ok?'Certo! '+fmt(cur.s.val)+' '+cur.u+(cur.k==='A'?'²':'³'):'Quase. Veja a solução abaixo e tente outra.';
+ $('qsol').innerHTML=cur.s.L.map((l,i)=>'<div class="ln" style="animation-delay:'+i*.12+'s">'+l+'</div>').join('');$('sc').textContent='Acertos: '+hit+' de '+tot}
+$('qc').onclick=conf;$('qn').onclick=novo;$('qa').onkeydown=e=>{if(e.key==='Enter')conf()};novo();
+
+/* ---------- dúvidas ---------- */
+[['Qual a diferença entre área e volume?','Área mede a superfície, a “casca” da esfera, e usa unidades ao quadrado (cm², m²). Volume mede o espaço dentro dela e usa unidades ao cubo (cm³, m³).'],
+ ['Quando devo dividir por 2?','Sempre que o enunciado der o diâmetro. As duas fórmulas usam o raio, que é metade do diâmetro.'],
+ ['Por que o volume tem [4|3] e a área tem só 4?','São fórmulas diferentes. A área depende de r², o volume depende de r³ e carrega o fator [4|3]. Não dá para tirar uma da outra trocando números.'],
+ ['O que acontece se o raio dobrar?','A área fica 4 vezes maior (2² = 4) e o volume fica 8 vezes maior (2³ = 8). Teste no bloco “E se o raio for multiplicado?”.'],
+ ['Posso usar a tecla π da calculadora?','Pode, mas o resultado vai diferir um pouco. Esta atividade usa π = 3,14, então siga esse valor para bater com o gabarito.']
+].forEach(q=>{const d=document.createElement('details');d.innerHTML='<summary>'+q[0].replace(/\[(\d)\|(\d)\]/g,'$1/$2')+'</summary><p>'+q[1].replace(/\[(\d)\|(\d)\]/g,'$1/$2')+'</p>';$('faq').appendChild(d)});
+</script>
+</body>
+</html>
